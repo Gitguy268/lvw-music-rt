@@ -1,0 +1,34 @@
+LvW-Music-RT
+Copyright 2026 Lucas Van De Weerd
+
+The code in this repository is licensed under the Apache License, Version 2.0
+(see LICENSE).
+
+It runs, and in tools/mrt.py re-implements one function of, Google's
+Magenta RealTime (magenta/magenta-realtime), Copyright 2025-2026 Google LLC,
+Apache License 2.0, and uses sequence-layers (google/sequence-layers),
+Copyright Google LLC, Apache License 2.0. tools/mrt.py decoder_logits follows
+MultivariateDecoder.layer_with_emits from magenta_rt/mlx/depthformer.py.
+
+Model weights are not part of this repository. The adapter and the merged
+weights published at huggingface.co/Lucasgitguy-co/LvW-Music-RT are an
+adaptation of google/magenta-realtime-3, Copyright 2026 Google LLC, licensed
+under Creative Commons Attribution 4.0 International, plus Google's terms of
+use for Magenta RealTime 3, which are repeated on that model card. Changes:
+a LoRA on the feed-forward layers, trained by Lucas Van De Weerd, merged
+into the feed-forward kernels. The SpectroStream and MusicCoCa files there
+are Google's, unchanged.
+
+Training data: songs from Jamendo under CC BY (2.0 to 3.0), listed
+with title, artist, licence and link in CREDITS.csv. They were split into
+stems with Demucs (facebookresearch/demucs, MIT License, Copyright (c) Meta
+Platforms, Inc. and affiliates) and kept only as model tokens. Track
+selection used the JamendoMaxCaps metadata (amaai-lab/JamendoMaxCaps).
+
+play.py can call LvW-Music-f4, a model based on ACE Music v1 Flash
+(https://acemusic.ai), to write a song to play along with. That model is not
+part of this repository, is licensed separately under the ACE Music v1 Flash
+Community License, and none of its output was used to train, calibrate or
+test LvW-Music-RT.
+
+Not affiliated with or endorsed by Google, ACE Music, Jamendo or the artists.

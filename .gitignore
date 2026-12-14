@@ -1,0 +1,11 @@
+._*
+.DS_Store
+__pycache__/
+data/
+ckpt/
+ckpt-*/
+logs/
+results/listen/
+release/
+model/
+results/samples/
