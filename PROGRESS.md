@@ -80,3 +80,6 @@ PASS = G1 and G2 and G3. Publish either way, scores on the card.
   f16/q8/q4 to model/ (SDrive). q4 smoke (seed 7): base 0.386/0.217/0.302 (= Music-M.rs card), RT q4
   0.112/0.129/0.230, RT f16 0.085/0.297/0.262. bench q4 34.7 ms/frame, RTF 0.87. play.py with f4: 25 s song
   -> band, ok. music-m with no --prompt masks the style, so docs recommend no prompt.
+- Published 2026-12-14: github.com/Gitguy268/lvw-music-rt (public, CI green), huggingface.co/Lucasgitguy-co/LvW-Music-RT
+  (public, 45 files, 9.7 GB, card says FAILED). Scratch mp3s, stems and merged checkpoint deleted; the model
+  stays in model/ on SDrive, tokens in data/tok, adapters in ckpt/.
