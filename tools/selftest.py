@@ -1,11 +1,12 @@
 """Self-test: the LoRA-wrapped model (adapter zero) reproduces Google's golden
 step logits (Music-M.rs .cache/golden, MLX fp32) in bfloat16, and the loss
 of the golden tokens is finite. python -I tools/selftest.py"""
+import os
 import pathlib, sys
 import mlx.core as mx, numpy as np
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from magenta_rt import paths
-paths.set_magenta_home('/Volumes/SDrive/pro/Music-M.rs/.cache/google-mrt3')
+paths.set_magenta_home(os.environ.get('MAGENTA_HOME', '/Volumes/SDrive/pro/Music-M.rs/.cache/google-mrt3'))
 import lora
 g = pathlib.Path('/Volumes/SDrive/pro/Music-M.rs/.cache/golden')
 exp, net, loras, _ = lora.build()

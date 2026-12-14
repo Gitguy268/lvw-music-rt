@@ -17,7 +17,7 @@ import sys
 import mlx.core as mx
 import numpy as np
 
-GOOGLE = '/Volumes/SDrive/pro/Music-M.rs/.cache/google-mrt3'
+GOOGLE = os.environ.get('MAGENTA_HOME', '/Volumes/SDrive/pro/Music-M.rs/.cache/google-mrt3')
 
 
 def header(path):

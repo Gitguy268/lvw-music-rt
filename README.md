@@ -105,7 +105,7 @@ python play.py --caption "indie folk, warm female vocal" --lyrics lyrics.txt \
 
 ## Train it yourself
 
-Needs an Apple silicon Mac with 16 GB, Google's Magenta RT 3 MLX package and checkpoint (as in Music-M.rs), about 10 GB free on the Mac for downloads and stems, and about 6 hours.
+Needs an Apple silicon Mac with 16 GB, Google's Magenta RT 3 MLX package and checkpoint (as in Music-M.rs, with `MAGENTA_HOME` set to the folder of the Google download), about 10 GB free on the Mac for downloads and stems, and about 6 hours.
 
 ```sh
 cat jamendomaxcaps/*.jsonl > meta.jsonl   # metadata rows of amaai-lab/JamendoMaxCaps

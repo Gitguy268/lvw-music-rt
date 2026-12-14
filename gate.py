@@ -16,6 +16,7 @@ G3 no loss  text only, no input audio, 3 prompts x 10 s: MusicCoCa similarity
 
 python -I gate.py ckpt/adapter-01500.safetensors [--clips 12]
 Writes results/gate.json and the generated WAVs to results/listen/."""
+import os
 import argparse
 import json
 import pathlib
@@ -31,7 +32,7 @@ ROOT = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / 'tools'))
 from magenta_rt import paths, musiccoca, audio as mrt_audio  # noqa: E402
 
-paths.set_magenta_home('/Volumes/SDrive/pro/Music-M.rs/.cache/google-mrt3')
+paths.set_magenta_home(os.environ.get('MAGENTA_HOME', '/Volumes/SDrive/pro/Music-M.rs/.cache/google-mrt3'))
 import lora  # noqa: E402
 
 PROMPTS = ['funky bass and drums', 'ambient piano', 'heavy metal guitar']

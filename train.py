@@ -2,6 +2,7 @@
 
 python -I train.py [--steps 1500] [--batch 2] [--frames 128] [--out ckpt]
 Resumes from <out>/last.safetensors if present. Adapters every 100 steps."""
+import os
 import argparse
 import json
 import pathlib
@@ -18,7 +19,7 @@ ROOT = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / 'tools'))
 from magenta_rt import paths  # noqa: E402
 
-paths.set_magenta_home('/Volumes/SDrive/pro/Music-M.rs/.cache/google-mrt3')
+paths.set_magenta_home(os.environ.get('MAGENTA_HOME', '/Volumes/SDrive/pro/Music-M.rs/.cache/google-mrt3'))
 import lora  # noqa: E402
 
 

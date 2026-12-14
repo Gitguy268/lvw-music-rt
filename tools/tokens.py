@@ -11,12 +11,13 @@ Held-out tracks also keep vocals and mix audio (float16, 48 kHz) for the gate.
 Stems are deleted after a track is done.
 
 Run with the mrt-ref venv: python -I tools/tokens.py <stems dir> <candidates.jsonl> <out dir> [worker k of n]"""
+import os
 import json, pathlib, sys, time, zlib
 import numpy as np
 from magenta_rt import paths, musiccoca, audio as mrt_audio
 from magenta_rt.config import ROLE_NAMES
 
-paths.set_magenta_home('/Volumes/SDrive/pro/Music-M.rs/.cache/google-mrt3')
+paths.set_magenta_home(os.environ.get('MAGENTA_HOME', '/Volumes/SDrive/pro/Music-M.rs/.cache/google-mrt3'))
 from magenta_rt.mlx.spectrostream import encode as ss  # noqa: E402
 
 STEM = {'drums': 0, 'bass': 1, 'other': 2}  # vocals = 3
